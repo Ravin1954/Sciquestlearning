@@ -95,8 +95,9 @@ export async function POST(req: Request) {
     })
   }
 
+  const safeRole = role === 'instructor' ? 'instructor' : 'student'
   await clerk.users.updateUserMetadata(userId, {
-    publicMetadata: { role },
+    publicMetadata: { role: safeRole },
   })
 
   return NextResponse.json({ success: true })

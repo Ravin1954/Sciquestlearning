@@ -18,9 +18,6 @@ export async function POST(req: Request) {
   const file = formData.get('file') as File | null
   if (!file) return NextResponse.json({ error: 'No file provided' }, { status: 400 })
 
-  console.log('[upload] cloud_name:', process.env.CLOUDINARY_CLOUD_NAME)
-  console.log('[upload] api_key:', process.env.CLOUDINARY_API_KEY)
-  console.log('[upload] api_secret set:', !!process.env.CLOUDINARY_API_SECRET)
   console.log('[upload] file size:', file.size, 'type:', file.type)
 
   const bytes = await file.arrayBuffer()
