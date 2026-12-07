@@ -9,5 +9,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   })
 
   if (!course) return NextResponse.json({ error: 'Not found' }, { status: 404 })
-  return NextResponse.json(course)
+  // Strip sensitive URLs from public response — Meet links and content URLs
+  // are only accessible to enrolled students via the enrollment record
+  const { zoomJoinUrl, zoomStartUrl, contentUrl, classroomUrl, ...publicCourse } = course
+  void zoomJoinUrl; void zoomStartUrl; void contentUrl; void classroomUrl
+  return NextResponse.json(publicCourse)
 }
